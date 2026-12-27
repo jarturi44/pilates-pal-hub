@@ -23,6 +23,7 @@ export type Database = {
           type: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -52,6 +53,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attended?: boolean
           created_at?: string
@@ -94,6 +96,7 @@ export type Database = {
           sent_by: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           audience_label?: string | null
           audience_type: string
@@ -126,6 +129,7 @@ export type Database = {
           reference_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activity_type: string
           id?: string
@@ -149,6 +153,7 @@ export type Database = {
           slot_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -184,6 +189,7 @@ export type Database = {
           title: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string | null
@@ -217,6 +223,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           content_id: string
@@ -250,6 +257,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -282,6 +290,7 @@ export type Database = {
           transactional_email_ttl_minutes: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auth_email_ttl_minutes?: number
           batch_size?: number
@@ -310,6 +319,7 @@ export type Database = {
           token: string
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -342,6 +352,7 @@ export type Database = {
           user_id: string
           zip: string | null
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           created_at?: string
@@ -382,6 +393,7 @@ export type Database = {
           program_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           exercise_id: string
@@ -427,6 +439,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string | null
@@ -468,6 +481,7 @@ export type Database = {
           submitted_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           days_per_week?: number | null
           fitness_level?: string | null
@@ -504,6 +518,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_minutes?: number
@@ -532,6 +547,7 @@ export type Database = {
           id: string
           name: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -555,6 +571,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           dedupe_key: string
@@ -580,6 +597,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -611,6 +629,7 @@ export type Database = {
           user_id: string
           waiver_completed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_completed_at?: string | null
           created_at?: string
@@ -648,6 +667,7 @@ export type Database = {
           stripe_session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           claimed_at?: string | null
@@ -697,6 +717,7 @@ export type Database = {
           stripe_price_id: string | null
           type: Database["public"]["Enums"]["plan_type"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -727,6 +748,7 @@ export type Database = {
           program_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           assigned_at?: string
@@ -758,6 +780,7 @@ export type Database = {
           program_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
@@ -789,6 +812,7 @@ export type Database = {
           position: number
           program_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exercise_id: string
@@ -832,6 +856,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -859,6 +884,7 @@ export type Database = {
           send_date: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -879,6 +905,7 @@ export type Database = {
           reminder_days: number[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           reminder_days?: number[]
@@ -901,6 +928,7 @@ export type Database = {
           session_type: Database["public"]["Enums"]["session_type"]
           time: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           capacity?: number
@@ -933,6 +961,7 @@ export type Database = {
           studio_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_email?: string | null
           commitment_months?: number
@@ -973,6 +1002,7 @@ export type Database = {
           stripe_subscription_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           access_suspended?: boolean
           cancel_at_period_end?: boolean
@@ -1021,6 +1051,7 @@ export type Database = {
           metadata: Json | null
           reason: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1044,6 +1075,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1076,6 +1108,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           stripe_customer_id: string | null
         }
+        ComputedFields: never
         Insert: {
           availability_notes?: string | null
           camera_ack_at?: string | null
@@ -1124,6 +1157,7 @@ export type Database = {
           title: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -1153,6 +1187,7 @@ export type Database = {
           completed_at: string
           email: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           email: string
@@ -1171,6 +1206,7 @@ export type Database = {
           id: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -1195,6 +1231,7 @@ export type Database = {
           signed_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_snapshot: string
           id?: string
@@ -1218,6 +1255,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           content_id: string
@@ -1245,6 +1283,7 @@ export type Database = {
           title: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1278,6 +1317,7 @@ export type Database = {
           provider: string
           received_at: string
         }
+        ComputedFields: never
         Insert: {
           event_id: string
           id?: string
@@ -1301,7 +1341,10 @@ export type Database = {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
       }
-      email_queue_dispatch: { Args: never; Returns: undefined }
+      email_queue_dispatch: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       enqueue_email: {
         Args: { payload: Json; queue_name: string }
         Returns: number
@@ -1322,7 +1365,10 @@ export type Database = {
         }
         Returns: number
       }
-      queue_thanksgiving_notices: { Args: never; Returns: Json }
+      queue_thanksgiving_notices: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
         Returns: {
