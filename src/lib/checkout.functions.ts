@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { isAllowedReturnUrl } from "./safe-redirect";
 import {
   createCheckoutSessionOnServer,
   syncCheckoutSessionOnServer,
@@ -15,7 +16,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({
     planId: z.string().uuid(),
-    returnUrl: z.string().url(),
+    returnUrl: z.string().url().refine(isAllowedReturnUrl, "Invalid return address"),
   }).parse(input))
   .handler(async ({ data, context }) => {
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -25,7 +26,7 @@ export const createCheckoutSession = createServerFn({ method: "POST" })
       userId: context.userId,
       userEmail: typeof context.claims.email === "string" ? context.claims.email : undefined,
       planId: data.planId,
-      returnUrl: data.returnUrl,
+      returnUrl: new URL(data.returnUrl).origin,
     });
   });
 
@@ -47,7 +48,7 @@ export const syncCheckoutSession = createServerFn({ method: "POST" })
 export const createBillingPortalSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({
-    returnUrl: z.string().url(),
+    returnUrl: z.string().url().refine(isAllowedReturnUrl, "Invalid return address"),
   }).parse(input))
   .handler(async ({ data, context }) => {
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -72,7 +73,7 @@ export const recoverSubscription = createServerFn({ method: "POST" })
 export const createIntakeCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input) => z.object({
-    returnUrl: z.string().url(),
+    returnUrl: z.string().url().refine(isAllowedReturnUrl, "Invalid return address"),
   }).parse(input))
   .handler(async ({ data, context }) => {
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -81,7 +82,7 @@ export const createIntakeCheckout = createServerFn({ method: "POST" })
       stripeSecretKey,
       userId: context.userId,
       userEmail: typeof context.claims.email === "string" ? context.claims.email : undefined,
-      returnUrl: data.returnUrl,
+      returnUrl: new URL(data.returnUrl).origin,
     });
   });
 

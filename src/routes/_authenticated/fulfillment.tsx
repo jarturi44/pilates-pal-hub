@@ -61,8 +61,18 @@ function FulfillmentPage() {
   async function markShipped(row: Row) {
     setWorking(row.id);
     const now = new Date().toISOString();
-    const { error } = await supabase.from("equipment_fulfillment").update({ status: "shipped", shipped_at: now }).eq("id", row.id);
+    // Only a kit that is still pending can be marked shipped, so a second
+    // click (or a stale page) can't re-send the shipment notice.
+    const { data: shipped, error } = await supabase.from("equipment_fulfillment")
+      .update({ status: "shipped", shipped_at: now })
+      .eq("id", row.id).eq("status", "pending").select("id");
     if (error) { toast.error(error.message); setWorking(null); return; }
+    if (!shipped || shipped.length === 0) {
+      toast.info("This kit was already marked as shipped.");
+      qc.invalidateQueries({ queryKey: ["fulfillment"] });
+      setWorking(null);
+      return;
+    }
     await supabase.from("notifications").insert({
       user_id: row.user_id, type: "fulfillment", title: "Your kit is on the way",
       message: "We've shipped your equipment. You'll receive it soon!",

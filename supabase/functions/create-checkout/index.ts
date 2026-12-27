@@ -56,7 +56,25 @@ Deno.serve(async (req) => {
       });
     }
 
-    const origin = return_url || req.headers.get("origin") || "";
+    // Only ever send people back to this site after checkout.
+    const requested = return_url || req.headers.get("origin") || "";
+    let origin = "";
+    try {
+      const u = new URL(requested);
+      const host = u.hostname.toLowerCase();
+      const allowed =
+        u.protocol === "https:" && !u.username && !u.password && (
+          ["pilateswithjon.com", "www.pilateswithjon.com", "pilates-pal-hub.lovable.app"].includes(host) ||
+          (host.includes("194d0e5a-390f-4ef0-8e1a-d99ea2a5d137") &&
+            (host.endsWith(".lovable.app") || host.endsWith(".lovableproject.com")))
+        );
+      if (allowed) origin = u.origin;
+    } catch { /* fall through */ }
+    if (!origin) {
+      return new Response(JSON.stringify({ error: "Invalid return address" }), {
+        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
     const baseSessionParams: Stripe.Checkout.SessionCreateParams = {
       mode: "subscription",
       customer_email: user.email!,

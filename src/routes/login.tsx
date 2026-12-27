@@ -4,11 +4,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { LoadingScreen, Wordmark } from "@/components/Wordmark";
 import { useAuth } from "@/lib/auth-context";
+import { getSafeRedirect } from "@/lib/safe-redirect";
 
-function getSafeRedirect(redirect: string | undefined) {
-  if (!redirect?.startsWith("/") || redirect.startsWith("//") || redirect.startsWith("/login")) return null;
-  return redirect;
-}
 
 export const Route = createFileRoute("/login")({
   validateSearch: (s: Record<string, unknown>): { redirect?: string } => ({

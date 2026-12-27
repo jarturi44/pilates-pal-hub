@@ -4,7 +4,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 export const getDefaultMeetingUrl = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    // Only clients with an active/trialing/past_due subscription — or admins —
+    // Only clients with an active/trialing/past_due subscription whose access
+    // is not suspended — or admins —
     // should see the live-session meeting URL.
     const { supabase, userId } = context;
 
@@ -15,6 +16,7 @@ export const getDefaultMeetingUrl = createServerFn({ method: "GET" })
         .select("id")
         .eq("user_id", userId)
         .in("status", ["active", "trialing", "past_due"])
+        .eq("access_suspended", false)
         .limit(1)
         .maybeSingle(),
     ]);

@@ -173,6 +173,7 @@ export async function claimIntakeForUserOnServer(args: {
   stripeSecretKey: string;
   sessionId?: string;
   resumeToken?: string;
+  userId: string;
   email: string;
 }) {
   const normalizedEmail = args.email.toLowerCase();
@@ -209,11 +210,8 @@ export async function claimIntakeForUserOnServer(args: {
     if (sessionCustomer) stripeCustomerId = sessionCustomer;
   }
 
-  // Find the auth user by email (admin)
-  const { data: usersList, error: usersErr } = await supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 200 });
-  if (usersErr) throw usersErr;
-  const authUser = usersList.users.find((u) => (u.email ?? "").toLowerCase() === normalizedEmail);
-  if (!authUser) throw new Error("Account not found. Try logging in again.");
+  // The signed-in caller is the only account this payment can be attached to.
+  const authUser = { id: args.userId };
 
   // Update users row
   const { error: updErr } = await supabaseAdmin

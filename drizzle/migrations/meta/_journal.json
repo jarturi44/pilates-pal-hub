@@ -36,6 +36,13 @@
       "when": 1798393991800,
       "tag": "0004_enforce_full_library_and_program_access",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798394723421,
+      "tag": "0005_harden_member_access_and_self_edits",
+      "breakpoints": true
     }
   ]
 }
