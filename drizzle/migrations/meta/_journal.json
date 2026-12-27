@@ -29,6 +29,13 @@
       "when": 1795667212242,
       "tag": "0003_fix_thanksgiving_recipient_name_pick",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798393991800,
+      "tag": "0004_enforce_full_library_and_program_access",
+      "breakpoints": true
     }
   ]
 }
